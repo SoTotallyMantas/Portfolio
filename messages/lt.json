@@ -1,4 +1,24 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from lt!"
+	"nav_label": "Pagrindinė navigacija",
+	"nav_home": "Pradžia",
+	"nav_projects": "Projektai",
+	"nav_contact": "Kontaktai",
+	"menu_open": "Atidaryti meniu",
+	"menu_close": "Uždaryti meniu",
+	"language_label": "Kalba",
+	"hero_role": "Programuotojas",
+	"hero_title": "Labas, aš Mantas",
+	"hero_subtitle": "Kuriu svetaines ir programas. Čia rasite mano projektus ir kaip su manimi susisiekti.",
+	"hero_cta_projects": "Peržiūrėti projektus",
+	"hero_cta_contact": "Susisiekti",
+	"about_title": "Apie mane",
+	"about_body": "Temp.",
+	"skills_title": "Įgūdžiai",
+	"skills_languages": "Programavimo kalbos",
+	"skills_frontend": "Frontend",
+	"skills_tools": "Įrankiai ir platformos",
+	"projects_title": "Projektai",
+	"contact_title": "Kontaktai",
+	"footer_copyright": "© {year} Mantas Trojanovskis. Visos teisės saugomos."
 }

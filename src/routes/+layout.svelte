@@ -6,6 +6,8 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
+	import Header from '#lib/components/Header.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -14,7 +16,13 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<div class="flex min-h-screen flex-col">
+	<Header />
+	<main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
+		{@render children()}
+	</main>
+	<Footer />
+</div>
 
 <div style="display:none">
 	{#each locales as locale (locale)}

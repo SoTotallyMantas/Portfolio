@@ -1,0 +1,3 @@
+# Always use LF line endings in the working copy (matches Prettier's default),
+# overriding core.autocrlf on Windows.
+* text=auto eol=lf

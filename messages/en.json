@@ -1,4 +1,24 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from en!"
+	"nav_label": "Main navigation",
+	"nav_home": "Home",
+	"nav_projects": "Projects",
+	"nav_contact": "Contact",
+	"menu_open": "Open menu",
+	"menu_close": "Close menu",
+	"language_label": "Language",
+	"hero_role": "Software developer",
+	"hero_title": "Hi, I'm Mantas",
+	"hero_subtitle": "I build websites and applications. Here you can find my projects and how to reach me.",
+	"hero_cta_projects": "View my projects",
+	"hero_cta_contact": "Get in touch",
+	"about_title": "About me",
+	"about_body": "Temp.",
+	"skills_title": "Skills",
+	"skills_languages": "Languages",
+	"skills_frontend": "Frontend",
+	"skills_tools": "Tools & platforms",
+	"projects_title": "Projects",
+	"contact_title": "Contact",
+	"footer_copyright": "© {year} Mantas Trojanovskis. All rights reserved."
 }
