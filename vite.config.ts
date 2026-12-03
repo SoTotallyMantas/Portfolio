@@ -15,7 +15,13 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			paths: {
+				// The site's public address. Used while prerendering for absolute URLs
+				// (canonical, hreflang, og:url); without it they'd be http://sveltekit-prerender/...
+				// Your domain. Change this if the site ever moves to a different address.
+				origin: 'https://mantastrojanovskis.eu'
+			}
 		}),
 
 		paraglideVitePlugin({
@@ -24,5 +30,10 @@ export default defineConfig({
 			emitTsDeclarations: true,
 			strategy: ['url', 'baseLocale']
 		})
-	]
+	],
+	// Dev-only fix: don't pre-bundle SvelteKit for server rendering. A pre-bundled copy has its own
+	// HttpError class, so error(404) thrown in a load function wasn't recognised and became a 500.
+	ssr: {
+		optimizeDeps: { exclude: ['@sveltejs/kit'] }
+	}
 });
