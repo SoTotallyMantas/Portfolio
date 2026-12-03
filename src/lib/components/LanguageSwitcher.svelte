@@ -18,7 +18,9 @@
 				aria-current={locale === current ? 'true' : undefined}
 				class={[
 					'rounded px-2 py-1 uppercase',
-					locale === current ? 'bg-neutral-900 text-white' : 'hover:bg-neutral-100'
+					locale === current
+						? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
+						: 'hover:bg-neutral-100 dark:hover:bg-neutral-800'
 				]}
 			>
 				{locale}

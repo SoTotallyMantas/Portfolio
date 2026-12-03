@@ -4,6 +4,23 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<!--
+			Dark mode without a flash: this runs before the page is painted, so the right theme
+			is applied from the first frame. Saved choice wins, otherwise follow the OS setting.
+			(A Svelte component would run too late: after the white page was already visible.)
+		-->
+		<script>
+			// Marks that JavaScript runs. The scroll-reveal CSS only hides elements under `.js`,
+			// so without JavaScript all content is simply visible.
+			document.documentElement.classList.add('js');
+			try {
+				const saved = localStorage.getItem('theme');
+				const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+				document.documentElement.classList.toggle('dark', dark);
+			} catch {
+				// localStorage can be blocked (e.g. strict privacy settings): just use light mode
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
