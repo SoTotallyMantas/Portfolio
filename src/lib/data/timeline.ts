@@ -44,7 +44,7 @@ const entries: TimelineEntry[] = [
 		period: '2026',
 		sortYear: 2026,
 		summary: m.edu_software_summary,
-		points: [m.edu_software_p1, m.edu_software_p2]
+		points: [m.edu_software_p1, m.edu_software_p2,m.edu_software_p3, m.edu_software_p4, m.edu_software_p5]
 	},
 	{
 		id: 'telia',
@@ -75,7 +75,6 @@ const entries: TimelineEntry[] = [
 	{
 		id: 'kazakova',
 		kind: 'certificate',
-		// Old school name + its current name; "now" differs per language, so it's a message
 		title: m.cert_kazakova_title,
 		period: '2019 - 2020',
 		sortYear: 2020

@@ -3,7 +3,7 @@
 	import { reveal } from '#lib/reveal.js';
 	import type { Project } from '#lib/data/projects.js';
 	import { m } from '#lib/paraglide/messages.js';
-
+	import ProjectModal from './ProjectModal.svelte';
 	interface Props {
 		project: Project;
 	}
@@ -13,10 +13,11 @@
 	// Same pattern as TimelineCard: each card instance has its own open/closed state
 	let open = $state(false);
 
+	let viewerOpen = $state(false);
+	const cover = $derived(project.images?.[0]);
 	const uid = $props.id();
 
-	// Only show the "Show details" button if there's something to show.
-	// $derived because `project` is a prop and could change.
+
 	const hasDetails = $derived(!!(project.description || project.highlights));
 </script>
 
@@ -121,26 +122,36 @@
 		</div>
 	</div>
 
-	<!-- Image column. It always exists; when the card opens it shrinks to 0 (width from `sm`,
-	     height on phones) and fades out. transition-all animates those changes (300ms). overflow-hidden crops the image while it shrinks.
-	     order-first puts it on top on phones; sm:order-0 returns it to the right. -->
+	
 	<div
 		class={[
 			'order-first shrink-0 overflow-hidden transition-all duration-300 ease-out sm:order-0 sm:h-auto',
 			open ? 'h-0 opacity-0 sm:w-0' : 'h-48 opacity-100 sm:w-64 md:w-80'
 		]}
 	>
-		<!-- Fixed size inside, so the image is cropped (not squashed) while the column shrinks -->
+		
 		<div class="h-48 w-full sm:h-full sm:w-64 md:w-80">
-			{#if project.image}
-				<!-- enhanced:img generates AVIF/WebP in several sizes at build time.
-				     `sizes` tells the browser how wide it's shown: 320px from md, 256px from sm, full width below. -->
-				<enhanced:img
-					src={project.image}
-					alt={project.title}
-					sizes="(min-width: 768px) 320px, (min-width: 640px) 256px, 100vw"
-					class="h-full w-full object-cover"
-				/>
+			{#if cover}
+				<button 
+					type="button"
+					class="relative block h-full w-full cursor-pointer overflow-hidden "
+					onclick={() => (viewerOpen = true)}
+				>
+					
+					<enhanced:img
+						src={cover}
+						alt={project.title}
+						sizes="(min-width: 768px) 320px, (min-width: 640px) 256px, 100vw"
+						class="h-full w-full object-cover"
+					/>
+					{#if project.images && project.images.length > 1}
+						<span
+							class="absolute right-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-sm font-medium text-white"
+							>
+							{project.images.length} Photos
+						</span>
+					{/if}
+				</button>
 			{:else}
 				<!-- Placeholder -->
 				<div
@@ -152,4 +163,7 @@
 			{/if}
 		</div>
 	</div>
+	{#if viewerOpen}
+	<ProjectModal {project} onclose={() => (viewerOpen = false)} />
+	{/if}
 </article>

@@ -20,7 +20,7 @@ export interface Project {
 	 *   import chatImg from '#lib/assets/projects/chattingapp.png?enhanced';
 	 *   ... image: chatImg
 	 */
-	image?: Picture;
+	images?: Picture[];
 	/** Short bullet points for the detail page (message functions, like `summary`) */
 	highlights?: (() => string)[];
 	/** Longer text shown when the card is opened: one message per paragraph */
@@ -36,6 +36,12 @@ export const projects: Project[] = [
 		tech: ['React', 'ASP.NET Core', 'SignalR', 'PostgreSQL', 'WebRTC (Janus)', 'Docker'],
 		repo: 'https://github.com/SoTotallyMantas/ChattingApp',
 		featured: true,
+		images: [
+			(await import('#lib/assets/voxlock.png?enhanced')).default,
+			(await import('#lib/assets/voxlock2.png?enhanced')).default,
+			(await import('#lib/assets/voxlock3.png?enhanced')).default
+			
+		],
 		highlights: [
 			m.project_chattingapp_h1,
 			m.project_chattingapp_h2,
@@ -52,6 +58,11 @@ export const projects: Project[] = [
 		repo: 'https://github.com/AdomasPartikas/ProblemCrawler',
 		team: true,
 		featured: true,
+		images: [
+			(await import('#lib/assets/problemcrawler.png?enhanced')).default,
+			(await import('#lib/assets/problemcrawler2.png?enhanced')).default,
+			(await import('#lib/assets/problemcrawler3.png?enhanced')).default
+		],
 		highlights: [
 			m.project_problemcrawler_h1,
 			m.project_problemcrawler_h2,
@@ -66,6 +77,11 @@ export const projects: Project[] = [
 		description: [m.project_portfolio_desc1, m.project_portfolio_desc2],
 		tech: ['SvelteKit', 'Svelte 5', 'TypeScript', 'Tailwind CSS', 'Paraglide', 'Cloudflare'],
 		repo: 'https://github.com/SoTotallyMantas/Portfolio',
+		images: [
+			(await import('#lib/assets/portfolio.png?enhanced')).default,
+			(await import('#lib/assets/portfolio2.png?enhanced')).default,
+			(await import('#lib/assets/portfolio3.png?enhanced')).default
+		],
 		highlights: [m.project_portfolio_h1, m.project_portfolio_h2, m.project_portfolio_h3]
 	}
 ];
